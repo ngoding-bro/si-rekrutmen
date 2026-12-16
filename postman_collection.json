@@ -1,0 +1,343 @@
+{
+  "info": {
+    "name": "SI Rekrutmen API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "Pelamar",
+      "item": [
+        {
+          "name": "List pelamar",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/pelamar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "pelamar"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cari pelamar",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/pelamar?q=budi",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "pelamar"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Detail pelamar",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/pelamar/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "pelamar",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Tambah pelamar",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/pelamar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "pelamar"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Citra Dewi\",\n  \"email\": \"citra@example.com\",\n  \"telepon\": \"081200001111\",\n  \"pendidikan\": \"S1\",\n  \"alamat\": \"Surabaya\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Ubah pelamar",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/pelamar/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "pelamar",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"Budi Santoso Updated\",\n  \"email\": \"budi@example.com\",\n  \"telepon\": \"081234567890\",\n  \"pendidikan\": \"S2\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Tambah pelamar (validasi gagal)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/pelamar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "pelamar"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nama\": \"\",\n  \"email\": \"bukan-email\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Hapus pelamar",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/pelamar/8",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "pelamar",
+                "8"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lowongan",
+      "item": [
+        {
+          "name": "List lowongan",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/lowongan",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "lowongan"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Filter lowongan buka",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/lowongan?status=buka",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "lowongan"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Detail lowongan",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/lowongan/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "lowongan",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Tambah lowongan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/lowongan",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "lowongan"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"posisi_id\": 1,\n  \"judul\": \"DevOps Engineer\",\n  \"deskripsi\": \"Mengelola infrastruktur\",\n  \"kuota\": 2,\n  \"status\": \"buka\",\n  \"tanggal_buka\": \"2026-12-20\",\n  \"tanggal_tutup\": \"2027-01-20\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Ubah lowongan (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/lowongan/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "lowongan",
+                "1"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kuota\": 5\n}"
+            }
+          }
+        },
+        {
+          "name": "Hapus lowongan",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/lowongan/6",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "lowongan",
+                "6"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
