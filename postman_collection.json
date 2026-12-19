@@ -11,10 +11,23 @@
   ],
   "item": [
     {
-      "name": "Pelamar",
+      "name": "1. Pelamar",
       "item": [
         {
-          "name": "List pelamar",
+          "name": "List pelamar (publik)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Respons berformat JSON', () => pm.response.to.be.json);",
+                  "pm.test('Ada data dan pagination', () => pm.expect(pm.response.json()).to.have.property('data'));"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "GET",
             "header": [
@@ -36,6 +49,18 @@
         },
         {
           "name": "Cari pelamar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Respons berformat JSON', () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "GET",
             "header": [
@@ -57,6 +82,19 @@
         },
         {
           "name": "Detail pelamar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Respons berformat JSON', () => pm.response.to.be.json);",
+                  "pm.test('Ada dokumen dan lamaran', () => { const d = pm.response.json().data; pm.expect(d).to.have.property('dokumen'); pm.expect(d).to.have.property('lamaran'); });"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "GET",
             "header": [
@@ -79,6 +117,19 @@
         },
         {
           "name": "Tambah pelamar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Respons berformat JSON', () => pm.response.to.be.json);",
+                  "pm.test('Data tersimpan', () => pm.expect(pm.response.json().data.email).to.eql('citra@example.com'));"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "POST",
             "header": [
@@ -107,7 +158,19 @@
           }
         },
         {
-          "name": "Ubah pelamar",
+          "name": "Ubah pelamar (PUT)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Respons berformat JSON', () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "PUT",
             "header": [
@@ -138,6 +201,18 @@
         },
         {
           "name": "Tambah pelamar (validasi gagal)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 422', () => pm.response.to.have.status(422));",
+                  "pm.test('Ada pesan error validasi', () => pm.expect(pm.response.json()).to.have.property('errors'));"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "POST",
             "header": [
@@ -166,7 +241,52 @@
           }
         },
         {
+          "name": "Detail tidak ditemukan",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404', () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/pelamar/9999",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "pelamar",
+                "9999"
+              ]
+            }
+          }
+        },
+        {
           "name": "Hapus pelamar",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Respons berformat JSON', () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "DELETE",
             "header": [
@@ -190,10 +310,22 @@
       ]
     },
     {
-      "name": "Lowongan",
+      "name": "2. Lowongan",
       "item": [
         {
-          "name": "List lowongan",
+          "name": "List lowongan (publik)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Respons berformat JSON', () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "GET",
             "header": [
@@ -215,6 +347,18 @@
         },
         {
           "name": "Filter lowongan buka",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Respons berformat JSON', () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "GET",
             "header": [
@@ -236,6 +380,19 @@
         },
         {
           "name": "Detail lowongan",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Respons berformat JSON', () => pm.response.to.be.json);",
+                  "pm.test('Persyaratan berupa array', () => pm.expect(pm.response.json().data.persyaratan).to.be.an('array'));"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "GET",
             "header": [
@@ -258,6 +415,18 @@
         },
         {
           "name": "Tambah lowongan",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Respons berformat JSON', () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "POST",
             "header": [
@@ -281,12 +450,24 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"posisi_id\": 1,\n  \"judul\": \"DevOps Engineer\",\n  \"deskripsi\": \"Mengelola infrastruktur\",\n  \"kuota\": 2,\n  \"status\": \"buka\",\n  \"tanggal_buka\": \"2026-12-20\",\n  \"tanggal_tutup\": \"2027-01-20\"\n}"
+              "raw": "{\n  \"posisi_id\": 1,\n  \"judul\": \"DevOps Engineer\",\n  \"deskripsi\": \"Mengelola infrastruktur\",\n  \"lokasi\": \"Surabaya\",\n  \"tipe\": \"Penuh Waktu\",\n  \"gaji\": \"Rp 8 - 10 juta\",\n  \"persyaratan\": \"Menguasai Linux\\nPaham Docker\",\n  \"kuota\": 2,\n  \"status\": \"buka\",\n  \"tanggal_buka\": \"2026-12-20\",\n  \"tanggal_tutup\": \"2027-01-20\"\n}"
             }
           }
         },
         {
           "name": "Ubah lowongan (PATCH)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Respons berformat JSON', () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "PATCH",
             "header": [
@@ -316,7 +497,60 @@
           }
         },
         {
+          "name": "Tambah lowongan (validasi gagal)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 422', () => pm.response.to.have.status(422));",
+                  "pm.test('Ada pesan error validasi', () => pm.expect(pm.response.json()).to.have.property('errors'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/lowongan",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "lowongan"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"judul\": \"\"\n}"
+            }
+          }
+        },
+        {
           "name": "Hapus lowongan",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Respons berformat JSON', () => pm.response.to.be.json);"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "DELETE",
             "header": [

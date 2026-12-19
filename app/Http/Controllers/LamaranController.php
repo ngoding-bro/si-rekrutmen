@@ -71,6 +71,6 @@ class LamaranController extends Controller
     {
         $lamaran->delete();
 
-        return redirect()->route('lamaran.index')->with('success', 'Lamaran berhasil dihapus.');
+        return redirect()->route('lamaran.index')->with('success', 'Lamaran dipindahkan ke tempat sampah. Masih bisa dipulihkan.');
     }
 }

@@ -20,6 +20,6 @@ class Seleksi extends Model
 
     public function lamaran()
     {
-        return $this->belongsTo(Lamaran::class);
+        return $this->belongsTo(Lamaran::class)->withTrashed();
     }
 }

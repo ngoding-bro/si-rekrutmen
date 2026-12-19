@@ -28,7 +28,7 @@ class SeleksiController extends Controller
 
     public function index()
     {
-        $items = Seleksi::with('lamaran.pelamar', 'lamaran.lowongan')->latest()->paginate(10);
+        $items = Seleksi::whereHas('lamaran')->with('lamaran.pelamar', 'lamaran.lowongan')->latest()->paginate(10);
 
         return view('seleksi.index', compact('items'));
     }

@@ -54,7 +54,7 @@ class PelamarController extends Controller
 
     public function show(Pelamar $pelamar)
     {
-        $pelamar->load(['dokumens', 'lamarans.lowongan']);
+        $pelamar->load(['dokumens', 'lamarans.lowongan', 'lamarans.seleksis']);
 
         return view('pelamar.show', ['item' => $pelamar]);
     }

@@ -9,6 +9,12 @@
         <x-input name="judul" label="Judul lowongan" :value="$item->judul" />
         <x-textarea name="deskripsi" label="Deskripsi" :value="$item->deskripsi" />
         <div class="row">
+            <div class="col-md-4"><x-input name="lokasi" label="Lokasi" :value="$item->lokasi ?? 'Surabaya'" /></div>
+            <div class="col-md-4"><x-select name="tipe" label="Tipe kerja" :options="\App\Models\Lowongan::TIPE" :value="$item->tipe ?? 'Penuh Waktu'" /></div>
+            <div class="col-md-4"><x-input name="gaji" label="Kisaran gaji (opsional)" :value="$item->gaji" placeholder="Tulis kisaran gaji" /></div>
+        </div>
+        <x-textarea name="persyaratan" label="Persyaratan (satu baris untuk satu syarat)" :value="$item->persyaratan" />
+        <div class="row">
             <div class="col-md-4"><x-input name="kuota" type="number" label="Kuota" :value="$item->kuota ?? 1" /></div>
             <div class="col-md-4"><x-select name="status" label="Status" :options="['buka' => 'Buka', 'tutup' => 'Tutup']" :value="$item->status ?? 'buka'" /></div>
         </div>

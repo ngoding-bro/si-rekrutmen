@@ -3,27 +3,32 @@
 namespace App\Http\Controllers;
 
 use App\Models\{Lamaran, Lowongan, Pelamar, Posisi};
-use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
-    public function index(Request $request)
+    public function index()
     {
+        $terbuka = fn ($q) => $q->where('status', 'buka')->whereDate('tanggal_tutup', '>=', today());
+
         $lowongans = Lowongan::with('posisi')->withCount('lamarans')
-            ->where('status', 'buka')->whereDate('tanggal_tutup', '>=', today())
-            ->when($request->q, fn ($q, $s) => $q->where(
-                fn ($w) => $w->where('judul', 'like', "%{$s}%")
-                    ->orWhereHas('posisi', fn ($p) => $p->where('nama', 'like', "%{$s}%"))
-            ))
-            ->orderBy('tanggal_tutup')->paginate(6)->withQueryString()->fragment('lowongan');
+            ->where($terbuka)->orderByDesc('tanggal_buka')->orderByDesc('id')->take(6)->get();
 
         $stats = [
-            'lowongan' => Lowongan::where('status', 'buka')->count(),
+            'lowongan' => Lowongan::where($terbuka)->count(),
             'posisi' => Posisi::count(),
             'pelamar' => Pelamar::count(),
             'diterima' => Lamaran::where('status', 'diterima')->count(),
         ];
+        $posisis = Posisi::orderBy('nama')->pluck('nama');
 
-        return view('home.index', compact('lowongans', 'stats'));
+        // Kartu departemen: jumlah posisi dan lowongan yang masih dibuka
+        $departemens = Posisi::withCount(['lowongans as buka_count' => $terbuka])->get()
+            ->groupBy('departemen')
+            ->map(fn ($g) => ['posisi' => $g->count(), 'buka' => $g->sum('buka_count')])
+            ->sortKeys();
+
+        $mingguIni = Lamaran::whereDate('tanggal_lamar', '>=', today()->subDays(7))->count();
+
+        return view('home.index', compact('lowongans', 'stats', 'posisis', 'departemens', 'mingguIni'));
     }
 }

@@ -9,6 +9,8 @@ class Lowongan extends Model
     protected $table = 'lowongans';
     protected $guarded = ['id'];
 
+    public const TIPE = ['Penuh Waktu' => 'Penuh Waktu', 'Kontrak' => 'Kontrak', 'Magang' => 'Magang', 'Paruh Waktu' => 'Paruh Waktu'];
+
     protected $casts = ['tanggal_buka' => 'date', 'tanggal_tutup' => 'date'];
 
     public function posisi()

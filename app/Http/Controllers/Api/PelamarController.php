@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\PelamarResource;
 use App\Models\Pelamar;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -32,14 +33,19 @@ class PelamarController extends Controller
     // GET /api/pelamar?q=budi&per_page=10
     public function index(Request $request)
     {
-        return Pelamar::when($request->q, fn ($q, $s) => $q->where('nama', 'like', "%{$s}%")->orWhere('email', 'like', "%{$s}%"))
+        $data = Pelamar::withCount('lamarans')
+            ->when($request->q, fn ($q, $s) => $q->where(
+                fn ($w) => $w->where('nama', 'like', "%{$s}%")->orWhere('email', 'like', "%{$s}%")
+            ))
             ->latest()->paginate($request->integer('per_page', 10));
+
+        return PelamarResource::collection($data);
     }
 
     // GET /api/pelamar/{id}
     public function show(Pelamar $pelamar)
     {
-        return $pelamar->load('dokumens', 'lamarans.lowongan');
+        return new PelamarResource($pelamar->load('dokumens', 'lamarans.lowongan'));
     }
 
     // POST /api/pelamar
@@ -47,7 +53,8 @@ class PelamarController extends Controller
     {
         $pelamar = Pelamar::create($request->validate($this->rules(), $this->pesan()));
 
-        return response()->json(['message' => 'Pelamar berhasil dibuat.', 'data' => $pelamar], 201);
+        return (new PelamarResource($pelamar))->additional(['message' => 'Pelamar berhasil dibuat.'])
+            ->response()->setStatusCode(201);
     }
 
     // PUT/PATCH /api/pelamar/{id}
@@ -55,7 +62,7 @@ class PelamarController extends Controller
     {
         $pelamar->update($request->validate($this->rules($pelamar, $request->isMethod('PATCH')), $this->pesan()));
 
-        return response()->json(['message' => 'Pelamar berhasil diperbarui.', 'data' => $pelamar]);
+        return (new PelamarResource($pelamar))->additional(['message' => 'Pelamar berhasil diperbarui.']);
     }
 
     // DELETE /api/pelamar/{id}

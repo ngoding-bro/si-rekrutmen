@@ -1,7 +1,10 @@
 @extends('layouts.app')
 @section('title', 'Laporan')
 @section('content')
-<h3 class="mb-3">Laporan Pengolahan Data (Join)</h3>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h3 class="mb-0">Laporan Pengolahan Data (Join)</h3>
+    <a href="{{ route('laporan.export') }}" class="btn btn-outline-primary"><i class="bi bi-download me-1"></i>Unduh CSV</a>
+</div>
 
 <div class="card shadow-sm mb-4">
     <div class="card-header bg-white"><strong>Inner Join</strong> <span class="text-muted">- lamaran lengkap dengan pelamar, lowongan, dan posisi</span></div>

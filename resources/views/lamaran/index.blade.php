@@ -20,7 +20,7 @@
             <td>{{ $l->tanggal_lamar->translatedFormat('d M Y') }}</td><td>{{ $l->seleksis_count }}</td>
             <td><span class="badge text-bg-{{ $l->badge }}">{{ $l->status_label }}</span></td>
             <td class="text-end"><a href="{{ route('lamaran.edit', $l) }}" class="btn btn-sm btn-outline-primary">Edit</a>
-                <x-delete :action="route('lamaran.destroy', $l)" /></td></tr>
+                <x-delete :action="route('lamaran.destroy', $l)" pesan="Lamaran dipindahkan ke tempat sampah dan masih bisa dipulihkan." /></td></tr>
     @empty
         <tr><td colspan="7" class="text-center text-muted py-4">Belum ada lamaran.</td></tr>
     @endforelse

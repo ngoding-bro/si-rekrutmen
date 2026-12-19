@@ -1,0 +1,43 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\ValidationException;
+
+class AuthController extends Controller
+{
+    // POST /api/login -> mengembalikan token untuk header Authorization: Bearer <token>
+    public function login(Request $request)
+    {
+        $data = $request->validate(['email' => ['required', 'email'], 'password' => ['required']], $this->pesan());
+
+        $user = User::where('email', $data['email'])->first();
+        if (! $user || ! Hash::check($data['password'], $user->password)) {
+            throw ValidationException::withMessages(['email' => 'Email atau kata sandi salah.']);
+        }
+
+        return response()->json([
+            'message' => 'Login berhasil.',
+            'token' => $user->createToken('api')->plainTextToken,
+            'user' => ['id' => $user->id, 'name' => $user->name, 'email' => $user->email],
+        ]);
+    }
+
+    // GET /api/me
+    public function me(Request $request)
+    {
+        return response()->json($request->user()->only('id', 'name', 'email'));
+    }
+
+    // POST /api/logout -> menghapus token yang sedang dipakai
+    public function logout(Request $request)
+    {
+        $request->user()->currentAccessToken()->delete();
+
+        return response()->json(['message' => 'Logout berhasil.']);
+    }
+}

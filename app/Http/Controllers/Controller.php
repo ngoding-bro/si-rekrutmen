@@ -21,6 +21,7 @@ abstract class Controller
             'max.file' => 'Ukuran :attribute maksimal :max KB.',
             'image' => ':attribute harus berupa gambar.',
             'mimes' => ':attribute harus berformat :values.',
+            'date_format' => ':attribute harus berformat jam:menit, contoh 09:30.',
             'regex' => 'Format :attribute tidak valid.',
             'before' => ':attribute harus sebelum hari ini.',
             'after_or_equal' => ':attribute tidak boleh sebelum :date.',

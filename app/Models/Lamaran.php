@@ -3,9 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Lamaran extends Model
 {
+    use SoftDeletes;   // hapus = isi deleted_at, data masih bisa dipulihkan
+
     protected $table = 'lamarans';
     protected $guarded = ['id'];
 
@@ -27,6 +30,11 @@ class Lamaran extends Model
     public function lowongan()
     {
         return $this->belongsTo(Lowongan::class);
+    }
+
+    public function wawancaras()
+    {
+        return $this->hasMany(Wawancara::class)->orderBy('tanggal')->orderBy('jam');
     }
 
     public function seleksis()

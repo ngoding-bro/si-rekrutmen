@@ -15,6 +15,7 @@ return new class extends Migration
             $t->string('status', 30)->default('diproses');
             $t->date('tanggal_lamar');
             $t->unique(['pelamar_id', 'lowongan_id']);
+            $t->softDeletes();   // kolom deleted_at untuk soft delete
             $t->timestamps();
         });
     }

@@ -87,6 +87,55 @@
     box.append(s);
   }));
 
+  // Toast dinamis
+  const toast = (msg, err = false) => {
+    const c = $('.toast-container'); if (!c) return;
+    const el = document.createElement('div');
+    el.className = 'toast text-bg-dark border-0';
+    el.innerHTML = '<div class="d-flex"><div class="toast-body"><i class="bi bi-' + (err ? 'exclamation-circle-fill text-danger' : 'check-circle-fill text-warning') + ' me-2"></i></div><button class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div>';
+    $('.toast-body', el).append(document.createTextNode(msg));
+    c.append(el); new bootstrap.Toast(el, { delay: 3200 }).show();
+  };
+
+  // Pipeline kanban: drag and drop + pilihan manual (untuk layar sentuh)
+  if ($('.kb')) {
+    const bodies = $$('.kb-body');
+    let dragged = null;
+    const refresh = () => bodies.forEach((b) => {
+      const n = $$('.kb-card', b).length;
+      b.classList.toggle('is-empty', n === 0);
+      const badge = $('.kb-count', b.parentElement); if (badge) badge.textContent = n;
+    });
+    const move = async (card, body) => {
+      const from = card.parentElement; if (from === body) return;
+      const sel = $('.kb-move', card);
+      body.prepend(card); sel.value = body.dataset.status; refresh();
+      try {
+        const res = await fetch(card.dataset.url, {
+          method: 'PATCH',
+          headers: { 'X-CSRF-TOKEN': $('meta[name=csrf-token]').content, 'Accept': 'application/json', 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: body.dataset.status }),
+        });
+        if (!res.ok) throw new Error();
+        toast((await res.json()).message);
+      } catch (e) {
+        from.prepend(card); sel.value = from.dataset.status; refresh();
+        toast('Gagal mengubah status. Coba lagi.', true);
+      }
+    };
+    $$('.kb-card').forEach((c) => {
+      c.addEventListener('dragstart', (e) => { dragged = c; c.classList.add('drag'); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', c.dataset.id); });
+      c.addEventListener('dragend', () => { c.classList.remove('drag'); bodies.forEach((b) => b.classList.remove('over')); });
+      $('.kb-move', c).addEventListener('change', (e) => move(c, $('.kb-body[data-status="' + e.target.value + '"]')));
+    });
+    bodies.forEach((b) => {
+      b.addEventListener('dragover', (e) => { e.preventDefault(); b.classList.add('over'); });
+      b.addEventListener('dragleave', (e) => { if (!b.contains(e.relatedTarget)) b.classList.remove('over'); });
+      b.addEventListener('drop', (e) => { e.preventDefault(); b.classList.remove('over'); if (dragged) move(dragged, b); });
+    });
+    refresh();
+  }
+
   // Hormati preferensi "kurangi gerakan" untuk animasi SVG
   if (reduce) $$('svg').forEach((s) => s.pauseAnimations && s.pauseAnimations());
 })();

@@ -13,6 +13,10 @@ return new class extends Migration
             $t->foreignId('posisi_id')->constrained('posisis')->cascadeOnDelete();
             $t->string('judul', 150);
             $t->text('deskripsi')->nullable();
+            $t->string('lokasi', 100)->default('Surabaya');
+            $t->string('tipe', 20)->default('Penuh Waktu');
+            $t->string('gaji', 50)->nullable();
+            $t->text('persyaratan')->nullable();
             $t->unsignedInteger('kuota')->default(1);
             $t->string('status', 10)->default('buka');
             $t->date('tanggal_buka');
